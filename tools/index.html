@@ -369,65 +369,65 @@
 
 <body>
   <!-- ── Navigation ─────────────────────────────────────── -->
-  <nav class="nav" id="main-nav" role="navigation" aria-label="Main Navigation">
+  <nav class="nav" id="main-nav" role="navigation" aria-label="메인 내비게이션">
     <div class="container nav-container">
-      <a href="/" class="nav-logo" aria-label="DevFlow Studio Home">
+      <a href="/" class="nav-logo" aria-label="DevFlow Studio 홈">
         <span class="nav-logo-icon" aria-hidden="true">⚡</span>
         <span class="nav-logo-text">DevFlow<span class="gradient-text">Studio</span></span>
       </a>
       <ul class="nav-links" role="list">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="/blog/" class="nav-link">Blog</a></li>
-        <li><a href="/tools/" class="nav-link active">Tools</a></li>
+        <li><a href="/" class="nav-link">홈</a></li>
+        <li><a href="/blog/" class="nav-link">블로그</a></li>
+        <li><a href="/tools/" class="nav-link active">툴</a></li>
       </ul>
-      <a href="/" class="btn btn-ghost btn-sm">← Back to Home</a>
+      <a href="/" class="btn btn-ghost btn-sm">← 홈으로</a>
     </div>
   </nav>
 
   <main id="main-content">
 
     <!-- ── Tools Hero ────────────────────────────────────── -->
-    <section class="tools-hero" id="tools-hero" aria-label="Tools Hero">
+    <section class="tools-hero" id="tools-hero" aria-label="툴 히어로">
       <div class="container">
         <div class="tools-hero-content" data-animate>
-          <span class="section-tag">⚡ Dev Toolbox</span>
+          <span class="section-tag">⚡ 개발자 툴박스</span>
           <h1 class="tools-hero-title">
-            Tools That<br><span class="gradient-text">Ship Faster</span>
+            더 빠르게<br><span class="gradient-text">만드는 툴</span>
           </h1>
           <p class="tools-hero-sub">
-            Browser-based dev utilities. No install, no sign-up.
-            Just open and use — right now.
+            브라우저 기반 개발 도구들. 설치 불필요, 회원가입 불필요.
+            지금 바로 열고 사용하세요.
           </p>
           <div class="stat-row" style="justify-content:center;">
-            <span class="stat-pill">🔧 <strong>4</strong> Tools</span>
-            <span class="stat-pill">🌐 <strong>100%</strong> Browser-based</span>
-            <span class="stat-pill">🆓 <strong>Free</strong> Forever</span>
-            <span class="stat-pill">🔒 <strong>No</strong> Data Sent</span>
+            <span class="stat-pill">🔧 <strong>4개</strong> 툴</span>
+            <span class="stat-pill">🌐 <strong>100%</strong> 브라우저 기반</span>
+            <span class="stat-pill">🆓 <strong>무료</strong> 영원히</span>
+            <span class="stat-pill">🔒 <strong>데이터</strong> 전송 없음</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ── Tools App ──────────────────────────────────────── -->
-    <section class="section" id="tools-section" aria-label="Developer Tools">
+    <section class="section" id="tools-section" aria-label="개발자 도구">
       <div class="container">
         <div class="tools-layout">
 
           <!-- Sidebar -->
-          <aside class="tools-sidebar" aria-label="Tool navigation">
-            <div class="tools-sidebar-title">Select a Tool</div>
+          <aside class="tools-sidebar" aria-label="툴 내비게이션">
+            <div class="tools-sidebar-title">툴 선택</div>
             <nav class="sidebar-nav" role="list">
               <button class="sidebar-nav-item active" data-tool="json" role="listitem">
-                <span aria-hidden="true">📋</span> JSON Formatter
+                <span aria-hidden="true">📋</span> JSON 포매터
               </button>
               <button class="sidebar-nav-item" data-tool="base64" role="listitem">
-                <span aria-hidden="true">🔐</span> Base64 Encoder
+                <span aria-hidden="true">🔐</span> Base64 인코더
               </button>
               <button class="sidebar-nav-item" data-tool="gradient" role="listitem">
-                <span aria-hidden="true">🌈</span> Gradient Generator
+                <span aria-hidden="true">🌈</span> 그라디언트 생성기
               </button>
               <button class="sidebar-nav-item" data-tool="palette" role="listitem">
-                <span aria-hidden="true">🎨</span> Color Palette
+                <span aria-hidden="true">🎨</span> 컬러 팔레트
               </button>
             </nav>
           </aside>
@@ -436,32 +436,32 @@
           <div class="tools-panels" id="tools-panels">
 
             <!-- ── JSON Formatter ── -->
-            <div class="tool-panel active" id="panel-json" role="region" aria-label="JSON Formatter">
+            <div class="tool-panel active" id="panel-json" role="region" aria-label="JSON 포매터">
               <div class="tool-header">
-                <h2 class="tool-title">📋 JSON Formatter & Validator</h2>
-                <p class="tool-description">Paste raw JSON to format, validate, and minify it instantly.</p>
+                <h2 class="tool-title">📋 JSON 포매터 & 유효성 검사</h2>
+                <p class="tool-description">원시 JSON을 빠르게 포맷팅, 유효성 검사, 미니파이하세요.</p>
               </div>
               <div class="tool-card">
-                <label for="json-input" class="tool-label">Input JSON</label>
+                <label for="json-input" class="tool-label">JSON 입력</label>
                 <textarea
                   id="json-input"
                   class="tool-textarea"
                   placeholder='{"name":"DevFlow","version":"1.0","features":["AI","Design","Tools"]}'
-                  aria-label="JSON input"
+                  aria-label="JSON 입력"
                   rows="8"
                 ></textarea>
 
                 <div class="tool-actions">
-                  <button class="btn btn-primary btn-sm" id="json-format-btn">✨ Format</button>
-                  <button class="btn btn-ghost btn-sm" id="json-minify-btn">📦 Minify</button>
-                  <button class="btn btn-ghost btn-sm" id="json-copy-btn">📋 Copy</button>
-                  <button class="btn btn-ghost btn-sm" id="json-clear-btn">🗑 Clear</button>
-                  <span class="copied-badge" id="json-copied">Copied!</span>
+                  <button class="btn btn-primary btn-sm" id="json-format-btn">✨ 포맷팅</button>
+                  <button class="btn btn-ghost btn-sm" id="json-minify-btn">📦 미니파이</button>
+                  <button class="btn btn-ghost btn-sm" id="json-copy-btn">📋 복사</button>
+                  <button class="btn btn-ghost btn-sm" id="json-clear-btn">🗑 지우기</button>
+                  <span class="copied-badge" id="json-copied">복사됨!</span>
                 </div>
 
-                <label class="tool-label">Output</label>
-                <div class="tool-output" id="json-output" aria-live="polite" aria-label="JSON output">
-                  Formatted JSON will appear here...
+                <label class="tool-label">출력</label>
+                <div class="tool-output" id="json-output" aria-live="polite" aria-label="JSON 출력">
+                  포맷팅된 JSON이 여기에 표시됩니다...
                 </div>
 
                 <div class="stat-row" id="json-stats"></div>
@@ -469,38 +469,38 @@
             </div>
 
             <!-- ── Base64 Encoder ── -->
-            <div class="tool-panel" id="panel-base64" role="region" aria-label="Base64 Encoder/Decoder">
+            <div class="tool-panel" id="panel-base64" role="region" aria-label="Base64 인코더/디코더">
               <div class="tool-header">
-                <h2 class="tool-title">🔐 Base64 Encoder / Decoder</h2>
-                <p class="tool-description">Encode or decode any text or data URI to/from Base64.</p>
+                <h2 class="tool-title">🔐 Base64 인코더 / 디코더</h2>
+                <p class="tool-description">텍스트나 데이터를 Base64로 인코딩/디코딩합니다.</p>
               </div>
               <div class="tool-card">
                 <div class="tool-row">
                   <div>
-                    <label for="b64-input" class="tool-label">Input Text</label>
+                    <label for="b64-input" class="tool-label">입력 텍스트</label>
                     <textarea
                       id="b64-input"
                       class="tool-textarea"
-                      placeholder="Enter text to encode..."
-                      aria-label="Text to encode"
+                      placeholder="인코딩할 텍스트를 입력하세요..."
+                      aria-label="인코딩할 텍스트"
                       rows="6"
                     ></textarea>
                     <div class="tool-actions">
-                      <button class="btn btn-primary btn-sm" id="b64-encode-btn">🔐 Encode</button>
-                      <button class="btn btn-ghost btn-sm" id="b64-decode-btn">🔓 Decode</button>
+                      <button class="btn btn-primary btn-sm" id="b64-encode-btn">🔐 인코딩</button>
+                      <button class="btn btn-ghost btn-sm" id="b64-decode-btn">🔓 디코딩</button>
                     </div>
                   </div>
                   <div>
                     <label class="tool-label">
-                      Output
-                      <span class="copied-badge" id="b64-copied">Copied!</span>
+                      출력
+                      <span class="copied-badge" id="b64-copied">복사됨!</span>
                     </label>
                     <div class="tool-output" id="b64-output" style="min-height:150px;" aria-live="polite">
-                      Result will appear here...
+                      결과가 여기에 표시됩니다...
                     </div>
                     <div class="tool-actions" style="margin-top:0.5rem;">
-                      <button class="btn btn-ghost btn-sm" id="b64-copy-btn">📋 Copy Result</button>
-                      <button class="btn btn-ghost btn-sm" id="b64-swap-btn">⇆ Swap</button>
+                      <button class="btn btn-ghost btn-sm" id="b64-copy-btn">📋 결과 복사</button>
+                      <button class="btn btn-ghost btn-sm" id="b64-swap-btn">⇆ 순서 바꾸기</button>
                     </div>
                   </div>
                 </div>
@@ -509,86 +509,86 @@
             </div>
 
             <!-- ── Gradient Generator ── -->
-            <div class="tool-panel" id="panel-gradient" role="region" aria-label="CSS Gradient Generator">
+            <div class="tool-panel" id="panel-gradient" role="region" aria-label="CSS 그라디언트 생성기">
               <div class="tool-header">
-                <h2 class="tool-title">🌈 CSS Gradient Generator</h2>
-                <p class="tool-description">Create beautiful CSS gradients and copy the code instantly.</p>
+                <h2 class="tool-title">🌈 CSS 그라디언트 생성기</h2>
+                <p class="tool-description">아름다운 CSS 그라디언트를 만들고 코드를 바로 복사하세요.</p>
               </div>
               <div class="tool-card">
-                <div class="gradient-preview" id="gradient-preview" aria-label="Gradient preview"></div>
+                <div class="gradient-preview" id="gradient-preview" aria-label="그라디언트 미리보기"></div>
 
                 <div class="gradient-controls">
                   <label>
-                    Color 1
-                    <input type="color" id="grad-color1" value="#7C3AED" aria-label="First gradient color">
+                    컴러 1
+                    <input type="color" id="grad-color1" value="#7C3AED" aria-label="첫 번째 그라디언트 컴러">
                   </label>
                   <label>
-                    Color 2
-                    <input type="color" id="grad-color2" value="#06B6D4" aria-label="Second gradient color">
+                    컴러 2
+                    <input type="color" id="grad-color2" value="#06B6D4" aria-label="두 번째 그라디언트 컴러">
                   </label>
                 </div>
 
                 <div class="tool-row" style="margin-bottom:var(--space-md);">
                   <div>
-                    <label for="grad-type" class="tool-label">Type</label>
-                    <select id="grad-type" class="tool-input" aria-label="Gradient type">
-                      <option value="linear">Linear</option>
-                      <option value="radial">Radial</option>
-                      <option value="conic">Conic</option>
+                    <label for="grad-type" class="tool-label">유형</label>
+                    <select id="grad-type" class="tool-input" aria-label="그라디언트 유형">
+                      <option value="linear">리니어</option>
+                      <option value="radial">래디얼</option>
+                      <option value="conic">코닉</option>
                     </select>
                   </div>
                   <div>
-                    <label for="grad-angle" class="tool-label">Angle: <span id="grad-angle-val">135°</span></label>
+                    <label for="grad-angle" class="tool-label">각도: <span id="grad-angle-val">135°</span></label>
                     <input type="range" id="grad-angle" min="0" max="360" value="135"
-                      class="tool-input" style="padding:0.25rem 0;" aria-label="Gradient angle">
+                      class="tool-input" style="padding:0.25rem 0;" aria-label="그라디언트 각도">
                   </div>
                 </div>
 
                 <div class="tool-actions">
-                  <button class="btn btn-primary btn-sm" id="grad-copy-css-btn">📋 Copy CSS</button>
-                  <button class="btn btn-ghost btn-sm" id="grad-random-btn">🎲 Randomize</button>
-                  <span class="copied-badge" id="grad-copied">Copied!</span>
+                  <button class="btn btn-primary btn-sm" id="grad-copy-css-btn">📋 CSS 복사</button>
+                  <button class="btn btn-ghost btn-sm" id="grad-random-btn">🎲 랜덤</button>
+                  <span class="copied-badge" id="grad-copied">복사됨!</span>
                 </div>
 
-                <label class="tool-label">Generated CSS</label>
+                <label class="tool-label">생성된 CSS</label>
                 <div class="tool-output" id="grad-output" aria-live="polite"></div>
               </div>
             </div>
 
             <!-- ── Color Palette ── -->
-            <div class="tool-panel" id="panel-palette" role="region" aria-label="Color Palette Generator">
+            <div class="tool-panel" id="panel-palette" role="region" aria-label="컴러 팔레트 생성기">
               <div class="tool-header">
-                <h2 class="tool-title">🎨 Color Palette Generator</h2>
-                <p class="tool-description">Generate harmonious color palettes from a base color. Click swatches to copy hex.</p>
+                <h2 class="tool-title">🎨 컴러 팔레트 생성기</h2>
+                <p class="tool-description">기본 컴러로 조화로운 컴러 팔레트를 생성합니다. 스와치를 클릭하면 hex값을 복사할 수 있습니다.</p>
               </div>
               <div class="tool-card">
                 <div style="display:flex;gap:var(--space-md);align-items:flex-end;margin-bottom:var(--space-md);flex-wrap:wrap;">
                   <div style="flex:1;">
-                    <label for="palette-base" class="tool-label">Base Color</label>
+                    <label for="palette-base" class="tool-label">기본 컴러</label>
                     <input type="color" id="palette-base" value="#7C3AED"
                       style="width:100%;height:52px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:none;padding:2px;cursor:pointer;"
-                      aria-label="Base color for palette">
+                      aria-label="팔레트 기본 컴러">
                   </div>
                   <div style="flex:1;">
-                    <label for="palette-mode" class="tool-label">Harmony</label>
-                    <select id="palette-mode" class="tool-input" aria-label="Color harmony mode">
-                      <option value="analogous">Analogous</option>
-                      <option value="complementary">Complementary</option>
-                      <option value="triadic">Triadic</option>
-                      <option value="shades">Shades</option>
+                    <label for="palette-mode" class="tool-label">하모니 유형</label>
+                    <select id="palette-mode" class="tool-input" aria-label="컴러 하모니 모드">
+                      <option value="analogous">유사색</option>
+                      <option value="complementary">보색</option>
+                      <option value="triadic">삼원색</option>
+                      <option value="shades">명암도</option>
                     </select>
                   </div>
-                  <button class="btn btn-primary btn-sm" id="palette-generate-btn" style="flex:none;">Generate</button>
+                  <button class="btn btn-primary btn-sm" id="palette-generate-btn" style="flex:none;">생성</button>
                 </div>
 
-                <div class="palette-display" id="palette-display" aria-label="Color palette swatches" role="list"></div>
+                <div class="palette-display" id="palette-display" aria-label="컴러 팔레트 스와치" role="list"></div>
 
                 <div class="tool-actions">
-                  <button class="btn btn-ghost btn-sm" id="palette-copy-css-btn">📋 Copy as CSS Variables</button>
-                  <span class="copied-badge" id="palette-copied">Copied!</span>
+                  <button class="btn btn-ghost btn-sm" id="palette-copy-css-btn">📋 CSS 변수로 복사</button>
+                  <span class="copied-badge" id="palette-copied">복사됨!</span>
                 </div>
 
-                <label class="tool-label">CSS Variables Output</label>
+                <label class="tool-label">CSS 변수 출력</label>
                 <div class="tool-output" id="palette-output" aria-live="polite"></div>
               </div>
             </div>
@@ -601,7 +601,7 @@
   </main>
 
   <!-- ── Footer ─────────────────────────────────────────── -->
-  <footer class="footer" role="contentinfo" aria-label="Site Footer">
+  <footer class="footer" role="contentinfo" aria-label="사이트 푸터">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -609,37 +609,37 @@
             <span aria-hidden="true">⚡</span>
             <span>DevFlow<span class="gradient-text">Studio</span></span>
           </a>
-          <p>Browser-based dev tools that live in your tab. No sign-up, no install, no data sent to servers.</p>
+          <p>브라우저에서 바로 쓰는 개발 도구들. 회원가입, 설치, 서버 전송 없이 바로 사용하세요.</p>
         </div>
         <div>
-          <h3 class="footer-heading">Tools</h3>
+          <h3 class="footer-heading">툴</h3>
           <ul class="footer-links" role="list">
-            <li><a href="#" data-tool-link="json">JSON Formatter</a></li>
-            <li><a href="#" data-tool-link="base64">Base64 Encoder</a></li>
-            <li><a href="#" data-tool-link="gradient">Gradient Generator</a></li>
-            <li><a href="#" data-tool-link="palette">Color Palette</a></li>
+            <li><a href="#" data-tool-link="json">JSON 포매터</a></li>
+            <li><a href="#" data-tool-link="base64">Base64 인코더</a></li>
+            <li><a href="#" data-tool-link="gradient">그라디언트 생성기</a></li>
+            <li><a href="#" data-tool-link="palette">컴러 팔레트</a></li>
           </ul>
         </div>
         <div>
-          <h3 class="footer-heading">Site</h3>
+          <h3 class="footer-heading">사이트</h3>
           <ul class="footer-links" role="list">
-            <li><a href="/">Home</a></li>
-            <li><a href="/blog/">Blog</a></li>
-            <li><a href="/tools/">Tools</a></li>
+            <li><a href="/">홈</a></li>
+            <li><a href="/blog/">블로그</a></li>
+            <li><a href="/tools/">툴</a></li>
           </ul>
         </div>
         <div>
-          <h3 class="footer-heading">Open Source</h3>
+          <h3 class="footer-heading">오픈소스</h3>
           <ul class="footer-links" role="list">
-            <li><a href="#">GitHub Repo</a></li>
+            <li><a href="#">GitHub 레포</a></li>
             <li><a href="#">AGENTS.md</a></li>
             <li><a href="#">DESIGN.md</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 DevFlow Studio Tools</span>
-        <span><span class="gradient-text">Zero dependencies</span> · 100% Vanilla JS</span>
+        <span>© 2026 DevFlow Studio 툴</span>
+        <span><span class="gradient-text">제로 의존성</span> · 100% Vanilla JS</span>
       </div>
     </div>
   </footer>
