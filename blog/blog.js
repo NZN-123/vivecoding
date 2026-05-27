@@ -107,12 +107,12 @@ const initNewsletter = () => {
     const email = document.getElementById('newsletter-email').value;
     const btn = form.querySelector('button[type="submit"]');
 
-    btn.textContent = '✓ Subscribed!';
+    btn.textContent = '✓ 구독 완료!';
     btn.disabled = true;
     btn.style.background = 'linear-gradient(135deg, #10B981, #06B6D4)';
 
     setTimeout(() => {
-      btn.textContent = 'Subscribe';
+      btn.textContent = '구독하기';
       btn.disabled = false;
       btn.style.background = '';
       form.reset();

@@ -84,12 +84,12 @@ const initJsonTool = () => {
       const parsed = JSON.parse(text);
       const keys = JSON.stringify(parsed).match(/"[^"]+"\s*:/g)?.length || 0;
       stats.innerHTML = `
-        <span class="stat-pill">📊 <strong>${text.length}</strong> chars</span>
-        <span class="stat-pill">🔑 <strong>${keys}</strong> keys</span>
-        <span class="stat-pill">✅ <strong>Valid</strong> JSON</span>
+        <span class="stat-pill">📊 <strong>${text.length}</strong> 글자</span>
+        <span class="stat-pill">🔑 <strong>${keys}</strong> 키</span>
+        <span class="stat-pill">✅ <strong>유효한</strong> JSON</span>
       `;
     } catch {
-      stats.innerHTML = `<span class="stat-pill" style="color:var(--color-error)">❌ Invalid JSON</span>`;
+      stats.innerHTML = `<span class="stat-pill" style="color:var(--color-error)">❌ 잘못된 JSON</span>`;
     }
   };
 
@@ -101,7 +101,7 @@ const initJsonTool = () => {
       output.style.color = 'var(--color-accent-light)';
       updateStats(input.value);
     } catch (e) {
-      output.textContent = `❌ Error: ${e.message}`;
+      output.textContent = `❌ 오류: ${e.message}`;
       output.style.color = 'var(--color-error)';
       stats.innerHTML = '';
     }
@@ -115,20 +115,20 @@ const initJsonTool = () => {
       output.style.color = 'var(--color-accent-light)';
       updateStats(input.value);
     } catch (e) {
-      output.textContent = `❌ Error: ${e.message}`;
+      output.textContent = `❌ 오류: ${e.message}`;
       output.style.color = 'var(--color-error)';
     }
   });
 
   document.getElementById('json-copy-btn')?.addEventListener('click', () => {
-    if (output.textContent && output.textContent !== 'Formatted JSON will appear here...') {
+    if (output.textContent && output.textContent !== '포맷팅된 JSON이 여기에 표시됩니다...') {
       copyToClipboard(output.textContent, 'json-copied');
     }
   });
 
   document.getElementById('json-clear-btn')?.addEventListener('click', () => {
     input.value = '';
-    output.textContent = 'Formatted JSON will appear here...';
+    output.textContent = '포맷팅된 JSON이 여기에 표시됩니다...';
     stats.innerHTML = '';
     output.style.color = '';
   });
@@ -148,9 +148,9 @@ const initBase64Tool = () => {
   const updateStats = (inputLen, outputLen) => {
     const ratio = inputLen > 0 ? ((outputLen / inputLen) * 100).toFixed(0) : 0;
     stats.innerHTML = `
-      <span class="stat-pill">📥 <strong>${inputLen}</strong> chars input</span>
-      <span class="stat-pill">📤 <strong>${outputLen}</strong> chars output</span>
-      <span class="stat-pill">📊 <strong>${ratio}%</strong> ratio</span>
+      <span class="stat-pill">📥 <strong>${inputLen}</strong> 입력 글자</span>
+      <span class="stat-pill">📤 <strong>${outputLen}</strong> 출력 글자</span>
+      <span class="stat-pill">📊 <strong>${ratio}%</strong> 비율</span>
     `;
   };
 
@@ -160,7 +160,7 @@ const initBase64Tool = () => {
       output.textContent = encoded;
       updateStats(input.value.length, encoded.length);
     } catch (e) {
-      output.textContent = `❌ Encode failed: ${e.message}`;
+      output.textContent = `❌ 인코딩 실패: ${e.message}`;
     }
   });
 
@@ -170,21 +170,21 @@ const initBase64Tool = () => {
       output.textContent = decoded;
       updateStats(input.value.length, decoded.length);
     } catch (e) {
-      output.textContent = `❌ Decode failed — is this valid Base64?`;
+      output.textContent = `❌ 디코딩 실패 — 유효한 Base64가 맞나요?`;
     }
   });
 
   document.getElementById('b64-copy-btn')?.addEventListener('click', () => {
-    if (output.textContent && !output.textContent.startsWith('Result')) {
+    if (output.textContent && !output.textContent.startsWith('결과')) {
       copyToClipboard(output.textContent, 'b64-copied');
     }
   });
 
   document.getElementById('b64-swap-btn')?.addEventListener('click', () => {
     const outText = output.textContent;
-    if (outText && !outText.startsWith('Result') && !outText.startsWith('❌')) {
+    if (outText && !outText.startsWith('결과') && !outText.startsWith('❌')) {
       input.value = outText;
-      output.textContent = 'Result will appear here...';
+      output.textContent = '결과가 여기에 표시됩니다...';
       stats.innerHTML = '';
     }
   });
@@ -315,13 +315,13 @@ const initPaletteTool = () => {
       swatch.style.color = textColor;
       swatch.textContent = color.toUpperCase();
       swatch.setAttribute('role', 'listitem');
-      swatch.setAttribute('aria-label', `Color ${color}. Click to copy.`);
+      swatch.setAttribute('aria-label', `컬러 ${color}. 클릭하여 복사.`);
       swatch.setAttribute('tabindex', '0');
-      swatch.title = `Click to copy ${color}`;
+      swatch.title = `클릭하여 ${color} 복사`;
 
       const copySwatch = () => {
         navigator.clipboard.writeText(color).then(() => {
-          swatch.textContent = '✓ Copied!';
+          swatch.textContent = '✓ 복사됨!';
           setTimeout(() => { swatch.textContent = color.toUpperCase(); }, 1500);
         });
       };
