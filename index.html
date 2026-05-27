@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary SEO -->
+  <title>DevFlow Studio — AI-Native Developer Hub</title>
+  <meta name="description" content="DevFlow Studio is the ultimate AI-native portfolio and resource hub for developers. Explore tools, articles, and a curated showcase of modern web projects built with vibe coding.">
+  <meta name="keywords" content="developer portfolio, AI coding, vibe coding, web development, developer tools, frontend">
+  <meta name="author" content="DevFlow Studio">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://devflow.studio/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DevFlow Studio — AI-Native Developer Hub">
+  <meta property="og:description" content="The ultimate portfolio and resource hub for AI-native developers.">
+  <meta property="og:url" content="https://devflow.studio/">
+  <meta property="og:site_name" content="DevFlow Studio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DevFlow Studio — AI-Native Developer Hub">
+  <meta name="twitter:description" content="The ultimate portfolio and resource hub for AI-native developers.">
+
+  <!-- Theme -->
+  <meta name="theme-color" content="#7C3AED">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "DevFlow Studio",
+    "url": "https://devflow.studio",
+    "description": "AI-native developer portfolio and resource hub"
+  }
+  </script>
+
+  <style>
+    /* ── Page-specific styles ── */
+    .project-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-lg);
+      background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(6,182,212,0.2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .tech-stack {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xl);
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: var(--space-2xl) 0;
+    }
+    .tech-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      transition: all var(--duration-base) var(--easing-default);
+    }
+    .tech-item:hover {
+      border-color: var(--color-border-glow);
+      color: var(--color-primary-light);
+    }
+    .cta-section {
+      text-align: center;
+      padding: var(--space-4xl) 0;
+      position: relative;
+    }
+    .cta-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(124,58,237,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-content {
+      position: relative;
+      z-index: 1;
+    }
+    .cta-title {
+      font-size: clamp(var(--text-3xl), 4vw, var(--text-5xl));
+      font-weight: 800;
+      margin-bottom: var(--space-md);
+      font-family: var(--font-heading);
+    }
+    .cta-subtitle {
+      color: var(--color-text-secondary);
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-2xl);
+    }
+    .hero-scroll-indicator {
+      position: absolute;
+      bottom: var(--space-2xl);
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+      animation: fadeInUp 1s ease 1s both;
+    }
+    .scroll-mouse {
+      width: 24px; height: 38px;
+      border: 2px solid var(--color-border);
+      border-radius: 12px;
+      position: relative;
+    }
+    .scroll-mouse::after {
+      content: '';
+      position: absolute;
+      top: 6px; left: 50%;
+      transform: translateX(-50%);
+      width: 4px; height: 8px;
+      background: var(--color-primary-light);
+      border-radius: var(--radius-full);
+      animation: scrollDown 1.5s ease-in-out infinite;
+    }
+    @keyframes scrollDown {
+      0%   { opacity: 1; transform: translateX(-50%) translateY(0); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(14px); }
+    }
+    .nav-mobile-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--color-text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .nav-mobile-btn { display: block; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ── Navigation ─────────────────────────────────── -->
+  <nav class="nav" id="main-nav" role="navigation" aria-label="Main Navigation">
+    <div class="container nav-container">
+      <a href="/" class="nav-logo" aria-label="DevFlow Studio Home">
+        <span class="nav-logo-icon" aria-hidden="true">⚡</span>
+        <span class="nav-logo-text">DevFlow<span class="gradient-text">Studio</span></span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="/" class="nav-link active">Home</a></li>
+        <li><a href="/blog/" class="nav-link">Blog</a></li>
+        <li><a href="/tools/" class="nav-link">Tools</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- ── Hero ───────────────────────────────────────── -->
+    <section class="hero" id="hero-section" aria-label="Hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid-bg"></div>
+        <div class="hero-orb hero-orb--purple"></div>
+        <div class="hero-orb hero-orb--cyan"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content" data-animate>
+          <span class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            AI-Native · Vibe Coded · Open Source
+          </span>
+          <h1 class="hero-title">
+            Build the Future<br>
+            with <span class="gradient-text">AI-Powered</span><br>
+            Development
+          </h1>
+          <p class="hero-subtitle">
+            DevFlow Studio is your all-in-one hub for AI-native development.
+            Explore curated projects, developer tools, and deep-dive articles
+            crafted at the intersection of creativity and code.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary btn-lg">
+              <span>🚀</span> Explore Projects
+            </a>
+            <a href="/blog/" class="btn btn-ghost btn-lg">
+              <span>📖</span> Read the Blog
+            </a>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-bar" data-animate data-delay="200">
+          <div class="stat-item">
+            <span class="stat-number" data-count="47" data-suffix="+">0</span>
+            <div class="stat-label">Open Projects</div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="128" data-suffix="+">0</span>
+            <div class="stat-label">Dev Articles</div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="24" data-suffix="">0</span>
+            <div class="stat-label">Dev Tools</div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="3200" data-suffix="+">0</span>
+            <div class="stat-label">Community Members</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-indicator" aria-hidden="true">
+        <div class="scroll-mouse"></div>
+        <span>Scroll to explore</span>
+      </div>
+    </section>
+
+    <!-- ── Features ────────────────────────────────────── -->
+    <section class="section section--alt" id="features-section" aria-label="Features">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <span class="section-tag">✦ What We Offer</span>
+          <h2 class="section-title gradient-text">Everything You Need to<br>Ship Faster</h2>
+          <p class="section-subtitle">
+            From AI-assisted design systems to battle-tested component libraries —
+            DevFlow Studio gives you the unfair advantage.
+          </p>
+        </div>
+
+        <div class="grid-3" data-stagger>
+          <article class="card" data-animate>
+            <div class="card-icon" aria-hidden="true">🤖</div>
+            <h3 class="card-title">AI-Native Workflow</h3>
+            <p class="card-desc">Purpose-built for vibe coding with AGENTS.md, SKILL files, and structured prompting patterns that make AI work for you.</p>
+            <a href="/blog/" class="card-link">Learn the workflow →</a>
+          </article>
+
+          <article class="card" data-animate>
+            <div class="card-icon" aria-hidden="true">🎨</div>
+            <h3 class="card-title">Design System</h3>
+            <p class="card-desc">A complete DESIGN.md-driven system with design tokens, component guidelines, and a glassmorphism dark theme out of the box.</p>
+            <a href="#projects" class="card-link">See in action →</a>
+          </article>
+
+          <article class="card" data-animate>
+            <div class="card-icon" aria-hidden="true">⚡</div>
+            <h3 class="card-title">Dev Utilities</h3>
+            <p class="card-desc">A growing collection of browser-based dev tools — JSON formatters, CSS generators, color pickers, and more.</p>
+            <a href="/tools/" class="card-link">Open toolbox →</a>
+          </article>
+
+          <article class="card" data-animate>
+            <div class="card-icon" aria-hidden="true">📖</div>
+            <h3 class="card-title">Deep-Dive Blog</h3>
+            <p class="card-desc">Technical articles on AI coding, frontend architecture, performance optimization, and the art of building beautiful software.</p>
+            <a href="/blog/" class="card-link">Read articles →</a>
+          </article>
+
+          <article class="card" data-animate>
+            <div class="card-icon" aria-hidden="true">🔧</div>
+            <h3 class="card-title">Skill Library</h3>
+            <p class="card-desc">Reusable SKILL.md files for AI agents: component builders, SEO optimizers, animation enhancers, and more to come.</p>
+            <a href="#skills-section" class="card-link">Browse skills →</a>
+          </article>
+
+          <article class="card" data-animate>
+            <div class="card-icon" aria-hidden="true">🌐</div>
+            <h3 class="card-title">Open Community</h3>
+            <p class="card-desc">Connect with AI-native developers. Share skills, critique projects, and collaborate in a community that ships real code.</p>
+            <a href="#contact" class="card-link">Join us →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Tech Stack ──────────────────────────────────── -->
+    <section class="section" id="stack-section" aria-label="Technology Stack">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <span class="section-tag">⚙ Tech Stack</span>
+          <h2 class="section-title">Built With Modern<br><span class="gradient-text">Web Standards</span></h2>
+        </div>
+        <div class="tech-stack" data-animate data-delay="100">
+          <div class="tech-item">🌐 Vanilla HTML5</div>
+          <div class="tech-item">🎨 Vanilla CSS3</div>
+          <div class="tech-item">⚡ Vanilla JS (ES2024)</div>
+          <div class="tech-item">🤖 AGENTS.md</div>
+          <div class="tech-item">🔧 SKILL.md</div>
+          <div class="tech-item">🎯 DESIGN.md</div>
+          <div class="tech-item">🔍 JSON-LD SEO</div>
+          <div class="tech-item">♿ ARIA / A11y</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ── Projects ────────────────────────────────────── -->
+    <section class="section" id="projects-section" aria-label="Featured Projects">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <span class="section-tag">🚀 Featured Projects</span>
+          <h2 class="section-title"><span class="gradient-text">Shipped with AI,</span><br>Built with Intention</h2>
+          <p class="section-subtitle">
+            A curated showcase of projects built entirely through vibe coding —
+            from prompt to production.
+          </p>
+        </div>
+
+        <div class="grid-3" data-stagger>
+          <article class="card project-card" data-animate>
+            <div class="project-card-img" aria-hidden="true">🌊</div>
+            <div class="project-tags">
+              <span class="tag tag--primary">AI-Native</span>
+              <span class="tag tag--accent">Vibe Coded</span>
+            </div>
+            <h3 class="card-title">WaveForm Dashboard</h3>
+            <p class="card-desc">A real-time analytics dashboard with glassmorphism UI and animated data visualizations, built in a single vibe session.</p>
+            <a href="/blog/" class="card-link">View case study →</a>
+          </article>
+
+          <article class="card project-card" data-animate>
+            <div class="project-card-img" aria-hidden="true">🔮</div>
+            <div class="project-tags">
+              <span class="tag tag--primary">CSS Art</span>
+              <span class="tag tag--success">Open Source</span>
+            </div>
+            <h3 class="card-title">Prism UI Kit</h3>
+            <p class="card-desc">100+ glassmorphism components in pure CSS. Designed with DESIGN.md tokens, ready to drop into any project.</p>
+            <a href="/tools/" class="card-link">Try in tools →</a>
+          </article>
+
+          <article class="card project-card" data-animate>
+            <div class="project-card-img" aria-hidden="true">🛸</div>
+            <div class="project-tags">
+              <span class="tag tag--accent">DevTools</span>
+              <span class="tag tag--success">Free</span>
+            </div>
+            <h3 class="card-title">SkillForge CLI</h3>
+            <p class="card-desc">Generate SKILL.md, AGENTS.md, and DESIGN.md files for any project with a single command. Made for vibe coders.</p>
+            <a href="/tools/" class="card-link">Use the tool →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Skills Showcase ─────────────────────────────── -->
+    <section class="section section--alt" id="skills-section" aria-label="Skill Library">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <span class="section-tag">🔧 Skill Library</span>
+          <h2 class="section-title">AI Agent<br><span class="gradient-text">Skills in This Repo</span></h2>
+          <p class="section-subtitle">
+            These SKILL.md files are loaded into AI agents to give them specialized, repeatable capabilities.
+          </p>
+        </div>
+
+        <div class="grid-3" data-stagger>
+          <article class="card" data-animate>
+            <div class="card-icon" aria-hidden="true">🧱</div>
+            <h3 class="card-title">component-builder</h3>
+            <p class="card-desc">Teaches the AI to scaffold cards, heroes, navbars, grids, and more — always using design tokens, never hardcoded values.</p>
+            <code class="code-block" style="display:block;margin-top:1rem;font-size:0.75rem;">skills/component-builder.md</code>
+          </article>
+
+          <article class="card" data-animate>
+            <div class="card-icon" aria-hidden="true">🔍</div>
+            <h3 class="card-title">seo-optimizer</h3>
+            <p class="card-desc">Audits and upgrades any HTML page with complete meta tags, OG tags, JSON-LD structured data, and semantic HTML.</p>
+            <code class="code-block" style="display:block;margin-top:1rem;font-size:0.75rem;">skills/seo-optimizer.md</code>
+          </article>
+
+          <article class="card" data-animate>
+            <div class="card-icon" aria-hidden="true">✨</div>
+            <h3 class="card-title">animation-enhancer</h3>
+            <p class="card-desc">Adds GPU-accelerated scroll-reveal, staggered grids, counter animations, typewriter effects, and ambient orbs.</p>
+            <code class="code-block" style="display:block;margin-top:1rem;font-size:0.75rem;">skills/animation-enhancer.md</code>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA ────────────────────────────────────────── -->
+    <section class="cta-section section" id="contact" aria-label="Call to Action">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="cta-content" data-animate>
+          <span class="section-tag">🌟 Get Started</span>
+          <h2 class="cta-title">
+            Ready to Vibe Code<br>
+            <span class="gradient-text">Your Next Project?</span>
+          </h2>
+          <p class="cta-subtitle">
+            Clone this repo, read AGENTS.md, and start shipping.<br>
+            Everything you need is already inside.
+          </p>
+          <div class="hero-actions">
+            <a href="/blog/" class="btn btn-primary btn-lg">📖 Start Reading</a>
+            <a href="/tools/" class="btn btn-ghost btn-lg">⚡ Open Tools</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer class="footer" role="contentinfo" aria-label="Site Footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="nav-logo" aria-label="DevFlow Studio">
+            <span aria-hidden="true">⚡</span>
+            <span>DevFlow<span class="gradient-text">Studio</span></span>
+          </a>
+          <p>An AI-native developer hub built with vibe coding. AGENTS.md + DESIGN.md + SKILL files — the full stack for AI collaboration.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/tools/">Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Repository</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="#">AGENTS.md</a></li>
+            <li><a href="#">DESIGN.md</a></li>
+            <li><a href="#">skills/</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Community</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Discord</a></li>
+            <li><a href="#">Twitter / X</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 DevFlow Studio. Vibe coded with ❤️ and AI.</span>
+        <span>Built with <span class="gradient-text">AGENTS.md + DESIGN.md</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
