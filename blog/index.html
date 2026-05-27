@@ -49,36 +49,10 @@
   </script>
 
   <style>
-    /* ── Blog-specific styles ── */
     .blog-hero {
       padding: 140px 0 var(--space-3xl);
       text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .blog-hero-bg {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .blog-hero-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(100px);
-    }
-
-    .blog-hero-orb--1 {
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(124, 58, 237, 0.3) 0%, transparent 70%);
-      top: -100px; right: 10%;
-    }
-
-    .blog-hero-orb--2 {
-      width: 300px; height: 300px;
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
-      bottom: -80px; left: 5%;
+      background: var(--color-bg);
     }
 
     .blog-hero-content {
@@ -123,7 +97,7 @@
 
     .search-input:focus {
       border-color: var(--color-border-glow);
-      box-shadow: var(--shadow-glow-primary);
+      box-shadow: var(--shadow-md);
     }
 
     .search-input::placeholder {
@@ -153,9 +127,9 @@
 
     .filter-tab:hover,
     .filter-tab.active {
-      background: rgba(124, 58, 237, 0.15);
+      background: var(--color-bg-subtle);
       border-color: var(--color-border-glow);
-      color: var(--color-primary-light);
+      color: var(--color-primary);
     }
 
     /* Blog Grid */
@@ -170,7 +144,7 @@
       background: var(--color-surface);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-lg);
-      backdrop-filter: blur(var(--blur-md));
+      box-shadow: var(--shadow-card);
       overflow: hidden;
       transition: all var(--duration-base) var(--easing-default);
       display: flex;
@@ -179,8 +153,8 @@
 
     .blog-card:hover {
       border-color: var(--color-border-glow);
-      box-shadow: var(--shadow-glow-primary);
-      transform: translateY(-6px);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-4px);
     }
 
     .blog-card-cover {
@@ -193,24 +167,12 @@
       overflow: hidden;
     }
 
-    .blog-card-cover--purple {
-      background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(91,33,182,0.2));
-    }
-    .blog-card-cover--cyan {
-      background: linear-gradient(135deg, rgba(6,182,212,0.3), rgba(8,145,178,0.2));
-    }
-    .blog-card-cover--warm {
-      background: linear-gradient(135deg, rgba(245,158,11,0.3), rgba(220,38,38,0.2));
-    }
-    .blog-card-cover--green {
-      background: linear-gradient(135deg, rgba(16,185,129,0.3), rgba(6,182,212,0.2));
-    }
-    .blog-card-cover--pink {
-      background: linear-gradient(135deg, rgba(236,72,153,0.3), rgba(124,58,237,0.2));
-    }
-    .blog-card-cover--orange {
-      background: linear-gradient(135deg, rgba(249,115,22,0.3), rgba(245,158,11,0.2));
-    }
+    .blog-card-cover--purple { background: #F0EBF8; }
+    .blog-card-cover--cyan   { background: #E0F5FA; }
+    .blog-card-cover--warm   { background: #FEF3E2; }
+    .blog-card-cover--green  { background: #E2F5EE; }
+    .blog-card-cover--pink   { background: #FCE8F5; }
+    .blog-card-cover--orange { background: #FEF0E6; }
 
     .blog-card-body {
       padding: var(--space-xl);
@@ -281,7 +243,7 @@
     }
 
     .blog-card-arrow {
-      color: var(--color-primary-light);
+      color: var(--color-primary);
       font-size: var(--text-lg);
       transition: transform var(--duration-fast);
     }
@@ -304,7 +266,7 @@
 
     .featured-article:hover {
       border-color: var(--color-border-glow);
-      box-shadow: var(--shadow-glow-primary);
+      box-shadow: var(--shadow-card-hover);
     }
 
     .featured-article-cover {
@@ -313,7 +275,7 @@
       align-items: center;
       justify-content: center;
       font-size: 5rem;
-      background: linear-gradient(135deg, rgba(124,58,237,0.25), rgba(6,182,212,0.25));
+      background: var(--color-bg-subtle);
       position: relative;
     }
 
@@ -352,8 +314,8 @@
 
     /* Newsletter */
     .newsletter-card {
-      background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(6,182,212,0.1));
-      border: 1px solid rgba(124,58,237,0.30);
+      background: var(--color-bg-subtle);
+      border: 1px solid var(--color-border);
       border-radius: var(--radius-xl);
       padding: var(--space-3xl);
       text-align: center;
@@ -413,10 +375,6 @@
 
     <!-- ── Blog Hero ────────────────────────────────────── -->
     <section class="blog-hero" id="blog-hero" aria-label="Blog Hero">
-      <div class="blog-hero-bg" aria-hidden="true">
-        <div class="blog-hero-orb blog-hero-orb--1"></div>
-        <div class="blog-hero-orb blog-hero-orb--2"></div>
-      </div>
       <div class="container">
         <div class="blog-hero-content" data-animate>
           <span class="section-tag">📖 Dev Blog</span>

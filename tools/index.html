@@ -48,36 +48,10 @@
   </script>
 
   <style>
-    /* ── Tools-specific styles ── */
     .tools-hero {
       padding: 140px 0 var(--space-3xl);
       text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .tools-hero-bg {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .tools-orb-1 {
-      position: absolute;
-      width: 500px; height: 500px;
-      border-radius: 50%;
-      filter: blur(120px);
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.25) 0%, transparent 70%);
-      top: -150px; left: -100px;
-    }
-
-    .tools-orb-2 {
-      position: absolute;
-      width: 400px; height: 400px;
-      border-radius: 50%;
-      filter: blur(100px);
-      background: radial-gradient(circle, rgba(124, 58, 237, 0.25) 0%, transparent 70%);
-      bottom: -100px; right: 0;
+      background: var(--color-bg);
     }
 
     .tools-hero-content {
@@ -148,9 +122,9 @@
 
     .sidebar-nav-item:hover,
     .sidebar-nav-item.active {
-      background: rgba(124, 58, 237, 0.1);
-      border-color: rgba(124, 58, 237, 0.25);
-      color: var(--color-primary-light);
+      background: var(--color-bg-subtle);
+      border-color: var(--color-border-glow);
+      color: var(--color-primary);
     }
 
     /* Tool Panels */
@@ -185,13 +159,13 @@
       border: 1px solid var(--color-border);
       border-radius: var(--radius-lg);
       padding: var(--space-xl);
-      backdrop-filter: blur(var(--blur-md));
+      box-shadow: var(--shadow-card);
     }
 
     /* Textarea / Input */
     .tool-textarea {
       width: 100%;
-      background: rgba(0, 0, 0, 0.3);
+      background: var(--color-bg-alt);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
       padding: var(--space-lg);
@@ -207,11 +181,12 @@
 
     .tool-textarea:focus {
       border-color: var(--color-border-glow);
+      box-shadow: var(--shadow-md);
     }
 
     .tool-input {
       width: 100%;
-      background: rgba(0, 0, 0, 0.3);
+      background: var(--color-bg-alt);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
       padding: 0.75rem var(--space-lg);
@@ -236,14 +211,14 @@
 
     /* Output Area */
     .tool-output {
-      background: rgba(0, 0, 0, 0.4);
+      background: var(--color-bg-alt);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
       padding: var(--space-lg);
       font-family: var(--font-mono);
       font-size: var(--text-sm);
       line-height: 1.7;
-      color: var(--color-accent-light);
+      color: var(--color-primary-dark);
       min-height: 120px;
       white-space: pre-wrap;
       word-break: break-all;
@@ -334,9 +309,9 @@
     .copied-badge {
       display: inline-block;
       font-size: var(--text-xs);
-      background: rgba(16, 185, 129, 0.2);
-      color: #6EE7B7;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.10);
+      color: #065F46;
+      border: 1px solid rgba(16, 185, 129, 0.25);
       border-radius: var(--radius-full);
       padding: 2px 10px;
       opacity: 0;
@@ -364,7 +339,7 @@
     }
 
     .stat-pill strong {
-      color: var(--color-primary-light);
+      color: var(--color-primary);
     }
 
     /* Responsive */
@@ -413,10 +388,6 @@
 
     <!-- ── Tools Hero ────────────────────────────────────── -->
     <section class="tools-hero" id="tools-hero" aria-label="Tools Hero">
-      <div class="tools-hero-bg" aria-hidden="true">
-        <div class="tools-orb-1"></div>
-        <div class="tools-orb-2"></div>
-      </div>
       <div class="container">
         <div class="tools-hero-content" data-animate>
           <span class="section-tag">⚡ Dev Toolbox</span>
