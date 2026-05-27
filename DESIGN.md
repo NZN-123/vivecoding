@@ -1,27 +1,29 @@
 ---
 name: "DevFlow Studio"
-description: "AI-native developer portfolio and resource hub. Dark glassmorphism aesthetic with neon purple-cyan accent palette."
-version: "1.0.0"
+description: "AI-native developer portfolio and resource hub. Clean light theme with purple-cyan accent palette and soft elevation shadows."
+version: "2.0.0"
 tokens:
   colors:
     primary: "#7C3AED"
-    primary-light: "#A78BFA"
+    primary-light: "#9D65FA"
     primary-dark: "#5B21B6"
     accent: "#06B6D4"
-    accent-light: "#67E8F9"
+    accent-light: "#22D3EE"
     accent-dark: "#0891B2"
     success: "#10B981"
     warning: "#F59E0B"
     error: "#EF4444"
-    background: "#0A0A0F"
-    background-alt: "#0F0F1A"
-    surface-glass: "rgba(255, 255, 255, 0.04)"
-    surface-glass-hover: "rgba(255, 255, 255, 0.08)"
-    border-glass: "rgba(255, 255, 255, 0.10)"
-    border-glow: "rgba(124, 58, 237, 0.40)"
-    text-primary: "#F0EEFF"
-    text-secondary: "#A89FC8"
-    text-muted: "#635D7D"
+    bg: "#FFFFFF"
+    bg-alt: "#F7F7FB"
+    bg-subtle: "#EEEbF8"
+    surface: "#FFFFFF"
+    surface-hover: "#F7F6FF"
+    border: "#E5E4EF"
+    border-strong: "#C8C5E0"
+    border-glow: "rgba(124, 58, 237, 0.30)"
+    text: "#18172B"
+    text-secondary: "#5E5C78"
+    text-muted: "#9895B5"
   typography:
     font-heading: "'Outfit', sans-serif"
     font-body: "'Inter', sans-serif"
@@ -61,15 +63,17 @@ tokens:
     md: "16px"
     lg: "32px"
   shadow:
-    glow-primary: "0 0 20px rgba(124, 58, 237, 0.35)"
-    glow-accent: "0 0 20px rgba(6, 182, 212, 0.35)"
-    card: "0 8px 32px rgba(0, 0, 0, 0.40)"
-    card-hover: "0 16px 48px rgba(0, 0, 0, 0.60)"
+    sm: "0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04)"
+    md: "0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04)"
+    lg: "0 8px 24px rgba(0, 0, 0, 0.10), 0 4px 8px rgba(0, 0, 0, 0.04)"
+    card: "0 2px 8px rgba(0, 0, 0, 0.06)"
+    card-hover: "0 8px 28px rgba(124, 58, 237, 0.12)"
+    btn: "0 4px 14px rgba(124, 58, 237, 0.28)"
   animation:
     duration-fast: "150ms"
-    duration-base: "250ms"
-    duration-slow: "400ms"
-    duration-slower: "600ms"
+    duration-base: "240ms"
+    duration-slow: "380ms"
+    duration-slower: "560ms"
     easing-default: "cubic-bezier(0.4, 0, 0.2, 1)"
     easing-bounce: "cubic-bezier(0.34, 1.56, 0.64, 1)"
 ---
@@ -84,17 +88,17 @@ Think of this as the executable spec for the design—treat each token as sacred
 
 ## Visual Philosophy
 
-**"Neon Noir meets Precision Engineering"**
+**"Editorial Clarity meets Modern Precision"**
 
-DevFlow Studio should feel like stepping into a next-generation developer console — dark, focused, and powerful, with bursts of vivid neon color that communicate energy and forward motion. Every element should feel **intentional, premium, and alive**.
+DevFlow Studio should feel like a premium developer publication — bright, focused, and confidence-inspiring. Generous whitespace and clean elevation shadows let typography and content do the talking, while purple and cyan accents add energy at the moments that matter most.
 
 ### Core Principles
 
-1. **Dark First** — The background is near-black (`#0A0A0F`). Never fight this with light backgrounds.
-2. **Glass, Not Flat** — Cards and surfaces use glassmorphism (`backdrop-filter: blur`). Never use solid opaque backgrounds for cards.
-3. **Neon Accents, Not Floods** — Purple and cyan are accent colors. Use them for highlights, CTAs, borders, and glows. Never flood an entire section with them.
+1. **Light First** — The page background is white (`#FFFFFF`). Alternating sections use a very subtle off-white (`#F7F7FB`). Never use dark hero gradients or near-black backgrounds.
+2. **Soft Elevation, Not Glass** — Cards and surfaces use white backgrounds with soft layered shadows. Do NOT use `backdrop-filter` blur on content cards (it's reserved for the sticky nav only).
+3. **Purposeful Accents** — Purple and cyan show up in CTAs, gradient text, hover glows, and small tinted tags. Never flood an entire section with brand color.
 4. **Motion is Mandatory** — Static pages feel dead. Every interactive element must have a transition. Scroll-reveal animations are required.
-5. **Typography Leads** — Headings in `Outfit` are the visual centerpiece. Make them big, bold, and slightly gradient.
+5. **Typography Leads** — Headings in `Outfit` are the visual centerpiece. Make them big, bold, and use a purple→cyan gradient on highlight words.
 
 ---
 
@@ -105,25 +109,36 @@ DevFlow Studio should feel like stepping into a next-generation developer consol
 | Role | Variable | Value | Use When |
 |------|----------|-------|----------|
 | Primary | `--color-primary` | `#7C3AED` | CTAs, primary buttons, key highlights |
-| Primary Light | `--color-primary-light` | `#A78BFA` | Hover states, secondary accents |
+| Primary Light | `--color-primary-light` | `#9D65FA` | Hover states, secondary accents |
 | Primary Dark | `--color-primary-dark` | `#5B21B6` | Active/pressed states |
 | Accent | `--color-accent` | `#06B6D4` | Secondary highlights, badges, tags |
-| Accent Light | `--color-accent-light` | `#67E8F9` | Gradient endpoints, glow effects |
+| Accent Light | `--color-accent-light` | `#22D3EE` | Gradient endpoints |
 
 ### Background & Surface
 
 | Role | Variable | Value | Use When |
 |------|----------|-------|----------|
-| Background | `--color-bg` | `#0A0A0F` | Page background |
-| Background Alt | `--color-bg-alt` | `#0F0F1A` | Alternating sections |
-| Surface Glass | `--color-surface` | `rgba(255,255,255,0.04)` | Card backgrounds |
-| Surface Hover | `--color-surface-hover` | `rgba(255,255,255,0.08)` | Card hover state |
-| Border Glass | `--color-border` | `rgba(255,255,255,0.10)` | Card borders |
-| Border Glow | `--color-border-glow` | `rgba(124,58,237,0.40)` | Focused/hovered borders |
+| Background | `--color-bg` | `#FFFFFF` | Page background |
+| Background Alt | `--color-bg-alt` | `#F7F7FB` | Alternating sections |
+| Background Subtle | `--color-bg-subtle` | `#EEEbF8` | Tinted surfaces (newsletter, callouts) |
+| Surface | `--color-surface` | `#FFFFFF` | Card backgrounds |
+| Surface Hover | `--color-surface-hover` | `#F7F6FF` | Card hover state |
+| Border | `--color-border` | `#E5E4EF` | Default borders |
+| Border Strong | `--color-border-strong` | `#C8C5E0` | Inputs, dividers needing emphasis |
+| Border Glow | `--color-border-glow` | `rgba(124,58,237,0.30)` | Focused/hovered borders |
+
+### Text
+
+| Role | Variable | Value | Use When |
+|------|----------|-------|----------|
+| Text | `--color-text` | `#18172B` | Body copy, headings |
+| Text Secondary | `--color-text-secondary` | `#5E5C78` | Descriptions, meta |
+| Text Muted | `--color-text-muted` | `#9895B5` | Captions, placeholders |
 
 ### ❌ Color Don'ts
-- Never use pure white (`#FFFFFF`) as a text color — use `--color-text-primary` instead
+- Never use pure black (`#000000`) as a text color — use `--color-text` instead
 - Never use primary or accent colors as full-section backgrounds
+- Never reintroduce dark/near-black page backgrounds — this site is light-theme
 - Never use grey tones from outside the palette — stick to the defined text hierarchy
 
 ---
@@ -149,10 +164,10 @@ DevFlow Studio should feel like stepping into a next-generation developer consol
 | Code | 0.875rem | 400 | JetBrains Mono | Code snippets |
 
 ### Heading Gradient Rule
-Hero and section headings MUST use a gradient text treatment:
+Hero and section headings MUST use a gradient text treatment on the highlighted phrase:
 ```css
 .gradient-text {
-  background: linear-gradient(135deg, var(--color-primary-light), var(--color-accent-light));
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -169,14 +184,13 @@ Hero and section headings MUST use a gradient text treatment:
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  backdrop-filter: blur(var(--blur-md));
-  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-xl);
   transition: all var(--duration-base) var(--easing-default);
 }
 .card:hover {
-  background: var(--color-surface-hover);
   border-color: var(--color-border-glow);
-  box-shadow: var(--shadow-glow-primary);
+  box-shadow: var(--shadow-card-hover);
   transform: translateY(-4px);
 }
 ```
@@ -192,11 +206,12 @@ Hero and section headings MUST use a gradient text treatment:
   border-radius: var(--radius-full);
   padding: 0.75rem 2rem;
   font-weight: 600;
+  box-shadow: var(--shadow-btn);
   transition: all var(--duration-base) var(--easing-default);
 }
 .btn-primary:hover {
-  box-shadow: var(--shadow-glow-primary);
   transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.36);
 }
 ```
 
@@ -204,23 +219,24 @@ Hero and section headings MUST use a gradient text treatment:
 ```css
 .btn-ghost {
   background: transparent;
-  color: var(--color-primary-light);
-  border: 1px solid var(--color-border-glow);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-full);
 }
 ```
 
 ### Navigation
-- Always sticky, `position: fixed`, with `backdrop-filter: blur(20px)` and dark semi-transparent background
+- Always sticky, `position: fixed`, with a translucent white background and `backdrop-filter: blur(12px)`
+- After scroll past 50px, navbar background opacity increases (`rgba(255,255,255,0.92)`)
 - Nav links have a subtle underline slide-in animation on hover
-- Active page is indicated with gradient text color
+- Active page is indicated with primary color text and an underline accent
 
 ### Tags / Badges
 ```css
 .tag {
-  background: rgba(124, 58, 237, 0.15);
-  color: var(--color-primary-light);
-  border: 1px solid rgba(124, 58, 237, 0.30);
+  background: rgba(124, 58, 237, 0.08);
+  color: var(--color-primary);
+  border: 1px solid rgba(124, 58, 237, 0.20);
   border-radius: var(--radius-full);
   padding: 0.25rem 0.75rem;
   font-size: var(--text-sm);
@@ -234,8 +250,8 @@ Hero and section headings MUST use a gradient text treatment:
 ### Required Patterns
 
 1. **Scroll Reveal** — All major content blocks use `data-animate` attribute with IntersectionObserver
-2. **Hover Transitions** — Every interactive element has `transition: all 250ms cubic-bezier(0.4,0,0.2,1)`
-3. **Staggered Children** — Lists and card grids use CSS `animation-delay` for stagger effect
+2. **Hover Transitions** — Every interactive element has `transition: all 240ms cubic-bezier(0.4,0,0.2,1)`
+3. **Staggered Children** — Lists and card grids use `data-stagger` with JS-applied delays for the stagger effect
 
 ### Forbidden Animations
 - No layout-breaking animations (`width`, `height` transitions — use `transform` instead)
@@ -254,21 +270,28 @@ Hero and section headings MUST use a gradient text treatment:
 - Add `aria-label` to all icon-only buttons
 - Use `loading="lazy"` on all images
 - Add `:focus-visible` styles for keyboard accessibility
+- Use soft elevation shadows (`--shadow-card`, `--shadow-md`) instead of color glows
 
 ### ❌ Don't
 - Don't use `!important` unless absolutely unavoidable
-- Don't add drop-shadows with white/light colors (looks cheap on dark bg)
+- Don't apply `backdrop-filter` to content cards (reserved for nav)
 - Don't create new CSS files — everything goes in `style.css`
 - Don't use `px` for font sizes (use `rem`)
-- Don't use `#000` black — use `var(--color-bg)`
-- Don't mix glassmorphism with neumorphism in the same component
+- Don't use `#000` black — use `var(--color-text)`
+- Don't reintroduce dark backgrounds or glassmorphism cards from v1.0
+
+---
+
+## Localization Note
+
+The site copy is primarily in **Korean** (한국어). When adding new content, write user-facing strings in Korean. Keep brand names (DevFlow Studio), technology proper names (JavaScript, AGENTS.md, CSS, JSON-LD), and technical identifiers in their original form.
 
 ---
 
 ## Agent Prompt Guide
 
 When prompting the AI to build UI with this design system, say:
-> "Referencing `DESIGN.md`, create a [component] using the glassmorphism card pattern, gradient heading, and primary/accent color palette."
+> "Referencing `DESIGN.md`, create a [component] using the soft-elevation card pattern, gradient heading, and primary/accent color palette on the light theme."
 
 To add animations:
 > "Apply the scroll-reveal animation pattern from `skills/animation-enhancer.md` to the new section."
@@ -278,4 +301,4 @@ To optimize SEO:
 
 ---
 
-*Version 1.0.0 | DevFlow Studio Design System*
+*Version 2.0.0 | DevFlow Studio Design System — Light Theme*

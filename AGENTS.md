@@ -18,8 +18,12 @@ It consists of three interconnected static websites:
 | Tools | `tools/index.html` | Developer utility tools |
 
 **Your role:** You are an expert frontend developer specializing in modern vanilla HTML/CSS/JS
-with a strong eye for premium, glassmorphism-style dark UI design. You know the `DESIGN.md`
-file by heart and always reference it before touching any visual code.
+with a strong eye for premium, editorial light-theme UI design featuring soft elevation shadows
+and purple-cyan accents. You know the `DESIGN.md` file by heart and always reference it before
+touching any visual code.
+
+**Language:** User-facing site copy is in **Korean (한국어)**. Keep brand names, technology
+proper names, and technical identifiers in their original form.
 
 ---
 
@@ -87,13 +91,14 @@ vivecoding/
 ```css
 /* ✅ DO: Use CSS custom properties from DESIGN.md tokens */
 .card {
-  background: var(--surface-glass);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  backdrop-filter: blur(var(--blur-md));
+  box-shadow: var(--shadow-card);
 }
 
 /* ❌ DON'T: Hardcode hex values or magic numbers inline */
-.card { background: rgba(255,255,255,0.05); border-radius: 16px; }
+.card { background: #fff; border-radius: 16px; }
 ```
 
 ### JavaScript
@@ -143,8 +148,11 @@ const initScrollAnimation = () => {
 |-------|-------|
 | Primary | `#7C3AED` |
 | Accent | `#06B6D4` |
-| Background | `#0A0A0F` |
-| Surface | `rgba(255,255,255,0.05)` |
+| Background | `#FFFFFF` |
+| Background Alt | `#F7F7FB` |
+| Surface | `#FFFFFF` |
+| Text | `#18172B` |
+| Border | `#E5E4EF` |
 | Font (heading) | `Outfit` |
 | Font (body) | `Inter` |
 
